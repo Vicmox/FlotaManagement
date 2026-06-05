@@ -53,7 +53,7 @@ public class CancelacionesPanel extends JPanel {
 
         add(buscarPanel, BorderLayout.NORTH);
 
-        // Panel de alerta
+        
         alertaPanel = new JPanel();
         alertaPanel.setBackground(Colores.ESTADO_ROJO);
         alertaPanel.setBorder(BorderFactory.createCompoundBorder(
@@ -71,7 +71,7 @@ public class CancelacionesPanel extends JPanel {
         alertaMsg.setForeground(Colores.ESTADO_ROJO_TX);
         alertaPanel.add(alertaMsg);
 
-        // Panel central con datos y tabla
+        
         JPanel centralPanel = new JPanel(new GridLayout(1, 2, 10, 0));
         centralPanel.setOpaque(false);
 
@@ -120,14 +120,14 @@ public class CancelacionesPanel extends JPanel {
         centralPanel.add(datosPanel);
         centralPanel.add(ticketsContainer);
 
-        // Contenedor central con alerta arriba y paneles abajo
+        
         JPanel centerContainer = new JPanel(new BorderLayout());
         centerContainer.setOpaque(false);
         centerContainer.add(alertaPanel, BorderLayout.NORTH);
         centerContainer.add(centralPanel, BorderLayout.CENTER);
         add(centerContainer, BorderLayout.CENTER);
 
-        // Acciones
+        
         JPanel accionesPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 15, 12));
         accionesPanel.setBackground(Colores.FONDO_SUPERFICIE);
         accionesPanel.setBorder(BorderFactory.createCompoundBorder(

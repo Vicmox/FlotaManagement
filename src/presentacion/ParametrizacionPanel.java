@@ -16,7 +16,7 @@ public class ParametrizacionPanel extends JPanel {
     private String editingRutaCodigo;
     private String editingConductorCedula;
 
-    // Referencias para refrescar combos de Salidas desde Rutas/Buses
+    
     private JComboBox<String> rutaComboSalidas;
     private JComboBox<String> busComboSalidas;
     private DefaultTableModel salidasTableModel;
@@ -67,9 +67,9 @@ public class ParametrizacionPanel extends JPanel {
         }
     }
 
-    // ============================================================
-    // TAB RUTAS
-    // ============================================================
+    
+    
+    
 
     private JPanel crearPanelRutas() {
         JPanel panel = new JPanel(new BorderLayout(10, 0));
@@ -147,9 +147,9 @@ public class ParametrizacionPanel extends JPanel {
                 editingRutaCodigo = null;
                 codigoLabel.setText("(Auto)");
             } else {
-                // Código autogenerado
+                
                 empresa.crearRuta(null, orig, dest, tarifa);
-                // Crear automáticamente la ruta de retorno (inversa)
+                
                 if (!orig.equals(dest)) {
                     empresa.crearRuta(null, dest, orig, tarifa);
                 }
@@ -211,9 +211,9 @@ public class ParametrizacionPanel extends JPanel {
         }
     }
 
-    // ============================================================
-    // TAB BUSES
-    // ============================================================
+    
+    
+    
 
     private int getCapacidadPorTipo(String tipo) {
         return "EJECUTIVO".equalsIgnoreCase(tipo) ? 40 : 30;
@@ -299,7 +299,7 @@ public class ParametrizacionPanel extends JPanel {
             String tipo = (String) tipoCombo.getSelectedItem();
             int capacidad = getCapacidadPorTipo(tipo);
             empresa.crearBus(placa, Bus.DISPONIBLE, tipo, capacidad);
-            // Asignar conductor si se seleccionó uno
+            
             String condSel = (String) conductorCombo.getSelectedItem();
             if (condSel != null && !condSel.equals("(Sin conductor)")) {
                 String cedula = condSel.split(" -")[0].trim();
@@ -355,12 +355,12 @@ public class ParametrizacionPanel extends JPanel {
                 info.add(condLabel);
             }
 
-            // Badge de estado ahora es un JComboBox editable
+            
             JComboBox<String> estadoCombo = new JComboBox<>(new String[]{Bus.DISPONIBLE, Bus.EN_RUTA, Bus.MANTENIMIENTO});
             estadoCombo.setSelectedItem(b.getEstado());
             estadoCombo.setFont(new Font("SansSerif", Font.PLAIN, 11));
             estadoCombo.setMaximumSize(new Dimension(140, 28));
-            // Color de fondo según estado
+            
             actualizarColorEstadoCombo(estadoCombo);
             estadoCombo.addActionListener(ev -> {
                 String nuevoEstado = (String) estadoCombo.getSelectedItem();
@@ -397,9 +397,9 @@ public class ParametrizacionPanel extends JPanel {
         }
     }
 
-    // ============================================================
-    // TAB SALIDAS
-    // ============================================================
+    
+    
+    
 
     private JPanel crearPanelSalidas() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
@@ -638,9 +638,9 @@ public class ParametrizacionPanel extends JPanel {
         }
     }
 
-    // ============================================================
-    // TAB CONDUCTORES
-    // ============================================================
+    
+    
+    
 
     private JPanel crearPanelConductores() {
         JPanel panel = new JPanel(new BorderLayout(10, 0));
@@ -759,7 +759,7 @@ public class ParametrizacionPanel extends JPanel {
             int row = table.getSelectedRow();
             if (row >= 0) {
                 editingConductorCedula = model.getValueAt(row, 0).toString();
-                // Buscar el conductor para obtener la dirección (no está en la tabla)
+                
                 Conductor c = empresa.getConductorPorCedula(editingConductorCedula);
                 cedulaField.setText(editingConductorCedula);
                 cedulaField.setEditable(false);
@@ -794,9 +794,9 @@ public class ParametrizacionPanel extends JPanel {
         }
     }
 
-    // ============================================================
-    // HELPERS
-    // ============================================================
+    
+    
+    
 
     private void limpiarCampos(JTextField... campos) {
         for (JTextField c : campos) c.setText("");

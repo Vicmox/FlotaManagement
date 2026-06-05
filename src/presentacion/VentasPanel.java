@@ -79,9 +79,9 @@ public class VentasPanel extends JPanel {
         return btn;
     }
 
-    // ============================================================
-    // PANEL 1 O MAS TIQUETES (RF2)
-    // ============================================================
+    
+    
+    
 
     private JComboBox<String> salidaComboUnTicket;
     private JComboBox<String> destinoComboUnTicket;
@@ -502,9 +502,9 @@ public class VentasPanel extends JPanel {
         }
     }
 
-    // ============================================================
-    // PANEL IDA Y VUELTA (RF3)
-    // ============================================================
+    
+    
+    
 
     private JComboBox<String> idaCombo, vueltaCombo;
     private JPanel sillasGridIda, sillasGridVuelta;
@@ -749,7 +749,7 @@ public class VentasPanel extends JPanel {
         Salida ida = empresa.getSalidaPorId(selectedSalidaIdIda);
         Salida vuelta = empresa.getSalidaPorId(selectedSalidaIdVuelta);
         if (ida != null && vuelta != null) {
-            // La vuelta debe ser la ruta inversa: ida.origen == vuelta.destino && ida.destino == vuelta.origen
+            
             boolean esRetorno = ida.getMyRuta().getOrigen().equals(vuelta.getMyRuta().getDestino())
                 && ida.getMyRuta().getDestino().equals(vuelta.getMyRuta().getOrigen());
             if (esRetorno) {
@@ -887,7 +887,7 @@ public class VentasPanel extends JPanel {
         Salida salidaVuelta = empresa.getSalidaPorId(selectedSalidaIdVuelta);
         if (salidaIda == null || salidaVuelta == null) return;
 
-        // Validar ruta inversa
+        
         boolean esRetorno = salidaIda.getMyRuta().getOrigen().equals(salidaVuelta.getMyRuta().getDestino())
             && salidaIda.getMyRuta().getDestino().equals(salidaVuelta.getMyRuta().getOrigen());
         if (!esRetorno) {
@@ -895,7 +895,7 @@ public class VentasPanel extends JPanel {
             return;
         }
 
-        // Leer pasajeros (mismos para ida y vuelta)
+        
         int cantIda = selectedBlockIda.length;
         Pasajero[] pasajeros = new Pasajero[cantIda];
         for (int i = 0; i < cantIda; i++) {
@@ -912,7 +912,7 @@ public class VentasPanel extends JPanel {
             pasajeros[i] = empresa.buscarOCrearPasajero(cedula, nombre, "", correo, telefono);
         }
 
-        // Mismos pasajeros para ida y vuelta
+        
         int cantVuelta = selectedBlockVuelta.length;
         boolean ok = empresa.ventaIdaYVuelta(selectedSalidaIdIda, selectedBlockIda, pasajeros,
                 selectedSalidaIdVuelta, selectedBlockVuelta, pasajeros);
@@ -931,7 +931,7 @@ public class VentasPanel extends JPanel {
             JOptionPane.showMessageDialog(this, sb.toString());
             limpiarFormularioIyV();
         } else {
-            // Diagnóstico del error
+            
             String motivo = "Verifique que:\n"
                 + "- Ambas salidas est\u00e9n PROGRAMADAS\n"
                 + "- Haya puestos consecutivos disponibles\n"
@@ -955,7 +955,7 @@ public class VentasPanel extends JPanel {
         cantidadVueltaSpinner.setValue(1);
         if (idaCombo.getItemCount() > 0) idaCombo.setSelectedIndex(0);
         if (vueltaCombo.getItemCount() > 0) vueltaCombo.setSelectedIndex(0);
-        // Forzar disparo explícito por si el índice ya estaba en 0
+        
         onIdaChanged();
         onVueltaChanged();
         validacionRutaLabel.setText(" ");
@@ -996,9 +996,9 @@ public class VentasPanel extends JPanel {
         }
     }
 
-    // ============================================================
-    // FORMATO DE TICKET
-    // ============================================================
+    
+    
+    
 
     private String formatoTicket(PasajeTicket t, int ticketNum) {
         Salida s = t.getMySalida();
@@ -1021,7 +1021,7 @@ public class VentasPanel extends JPanel {
         String tipoTicket = esIda ? "IDA" : "VUELTA";
         float valor = s.getMyRuta().getTarifa();
         if (p.esPreferencial()) valor = valor * 0.9f;
-        valor = valor * 0.9f; // descuento 10% ida y vuelta
+        valor = valor * 0.9f; 
 
         return "VENTA EXITOSA — " + tipoTicket + "\n" +
             "Tiquete: TQ-" + String.format("%05d", ticketNum) + "\n" +
@@ -1034,9 +1034,9 @@ public class VentasPanel extends JPanel {
             "Estado tiquete: VIGENTE";
     }
 
-    // ============================================================
-    // HELPERS
-    // ============================================================
+    
+    
+    
 
     private JPanel crearLeyenda(Color color, String texto) {
         JPanel p = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 0));
@@ -1073,9 +1073,9 @@ public class VentasPanel extends JPanel {
         if (selected != null && !"C\u00facuta".equalsIgnoreCase(selected)) combo.setSelectedItem(selected);
     }
 
-    // ============================================================
-    // FORMULARIO DINAMICO DE PASAJERO
-    // ============================================================
+    
+    
+    
 
     private static class PasajeroForm extends JPanel {
         final int puesto;

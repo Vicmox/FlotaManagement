@@ -39,9 +39,9 @@ public class ReportesPanel extends JPanel {
         actualizarTotalesDia();
     }
 
-    // ============================================================
-    // TAB VENTAS POR RUTA
-    // ============================================================
+    
+    
+    
 
     private JPanel crearPanelVentasPorRuta() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
@@ -110,7 +110,7 @@ public class ReportesPanel extends JPanel {
             }
             ocupacion.setText(totalCap > 0 ? String.format("%.0f%%", totalVend * 100.0 / totalCap) : "0%");
 
-            // Llenar tabla por ruta
+            
             model.setRowCount(0);
             java.util.Map<String, int[]> stats = new java.util.LinkedHashMap<>();
             java.util.Map<String, Float> totalsRuta = new java.util.LinkedHashMap<>();
@@ -164,9 +164,9 @@ public class ReportesPanel extends JPanel {
         return panel;
     }
 
-    // ============================================================
-    // TAB TOTALES DEL DIA
-    // ============================================================
+    
+    
+    
 
     private JPanel crearPanelTotalesDia() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
@@ -208,9 +208,9 @@ public class ReportesPanel extends JPanel {
         if (totalesIngresoNeto != null) totalesIngresoNeto.setText(String.format("$%,.0f", caja.getIngresoNeto()));
     }
 
-    // ============================================================
-    // TAB VENTAS POR MES / RANGO
-    // ============================================================
+    
+    
+    
 
     private JPanel crearPanelVentasRango() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
@@ -265,9 +265,9 @@ public class ReportesPanel extends JPanel {
         return panel;
     }
 
-    // ============================================================
-    // HELPERS
-    // ============================================================
+    
+    
+    
 
     private JPanel crearTarjetaSimple(String titulo, JLabel valor, Color colorTexto) {
         JPanel card = new JPanel(new BorderLayout());

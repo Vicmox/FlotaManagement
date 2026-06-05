@@ -33,9 +33,9 @@ public class EmpresaTransporte {
         cargarDatosBase();
     }
 
-    // ============================================================
-    // Getters
-    // ============================================================
+    
+    
+    
 
     public List<Bus> getMyBuses() { return myBuses; }
     public List<Ruta> getMyRutas() { return myRutas; }
@@ -46,9 +46,9 @@ public class EmpresaTransporte {
     public List<Conductor> getMyConductores() { return myConductores; }
     public List<Pasajero> getMyPasajeros() { return myPasajeros; }
 
-    // ============================================================
-    // RF1 — CRUD Buses
-    // ============================================================
+    
+    
+    
 
     public boolean crearBus(String placa, String estado, String tipo, int capacidad) {
         if (busExiste(placa)) return false;
@@ -93,9 +93,9 @@ public class EmpresaTransporte {
         return true;
     }
 
-    // ============================================================
-    // RF1 — CRUD Rutas
-    // ============================================================
+    
+    
+    
 
     public boolean crearRuta(String codigo, String origen, String destino, float tarifa) {
         if (codigo == null || codigo.isEmpty()) {
@@ -130,16 +130,16 @@ public class EmpresaTransporte {
         return true;
     }
 
-    // ============================================================
-    // RF1 — CRUD Salidas
-    // ============================================================
+    
+    
+    
 
     public boolean crearSalida(String codigoRuta, String placaBus, LocalDateTime fecha) {
         Ruta ruta = getRutaPorCodigo(codigoRuta);
         Bus bus = getBusPorPlaca(placaBus);
         if (ruta == null || bus == null) return false;
 
-        // Validar que el mismo bus no tenga otra salida a la misma fecha y hora
+        
         for (Salida s : mySalidas) {
             if (s.getMyBus().getPlaca().equals(placaBus) && s.getFecha().equals(fecha)) {
                 return false;
@@ -161,7 +161,7 @@ public class EmpresaTransporte {
     public boolean editarSalida(String idSalida, String nuevoEstado) {
         Salida salida = getSalidaPorId(idSalida);
         if (salida == null) return false;
-        // Validar mínimo 5 tiquetes VIGENTES para activar la salida (EN_RUTA)
+        
         if (Salida.EN_RUTA.equals(nuevoEstado)) {
             if (!salida.esSalidaEfectiva(myTickets)) {
                 return false;
@@ -171,9 +171,9 @@ public class EmpresaTransporte {
         return true;
     }
 
-    // ============================================================
-    // RF1 — CRUD Conductores (NUEVO)
-    // ============================================================
+    
+    
+    
 
     public boolean crearConductor(String cedula, String nombre, String direccion, String correo, String telefono, float sueldo) {
         if (conductorExiste(cedula)) return false;
@@ -203,9 +203,9 @@ public class EmpresaTransporte {
         return true;
     }
 
-    // ============================================================
-    // RF2 — Venta de pasaje (1 o más tiquetes en puestos consecutivos)
-    // ============================================================
+    
+    
+    
 
     public Pasajero buscarOCrearPasajero(String cedula, String nombre, String direccion, String correo, String telefono) {
         for (Pasajero p : myPasajeros) {
@@ -231,7 +231,7 @@ public class EmpresaTransporte {
             if (bloqueLibre) {
                 int[] bloque = new int[cantidad];
                 for (int j = 0; j < cantidad; j++) {
-                    bloque[j] = i + j + 1; // 1-based
+                    bloque[j] = i + j + 1; 
                 }
                 return bloque;
             }
@@ -267,7 +267,7 @@ public class EmpresaTransporte {
             Pasajero p = pasajeros[i];
             float valor = tarifaBase;
             if (p.esPreferencial()) {
-                valor = tarifaBase * 0.9f; // 10% descuento preferencial
+                valor = tarifaBase * 0.9f; 
             }
             PasajeTicket ticket = new PasajeTicket(salida, numerosPuestos[i], valor, PasajeTicket.VIGENTE, p, idaYVuelta);
             tickets[i] = ticket;
@@ -287,9 +287,9 @@ public class EmpresaTransporte {
         return tickets;
     }
 
-    // ============================================================
-    // RF3 — Venta ida y vuelta
-    // ============================================================
+    
+    
+    
 
     public boolean ventaIdaYVuelta(String idSalidaIda, int[] puestosIda, Pasajero[] pasajerosIda,
                                    String idSalidaVuelta, int[] puestosVuelta, Pasajero[] pasajerosVuelta) {
@@ -297,28 +297,28 @@ public class EmpresaTransporte {
         Salida salidaVuelta = getSalidaPorId(idSalidaVuelta);
 
         if (salidaIda == null || salidaVuelta == null) return false;
-        // Validar ruta inversa: ida.origen == vuelta.destino && ida.destino == vuelta.origen
+        
         if (!salidaIda.getMyRuta().getOrigen().equals(salidaVuelta.getMyRuta().getDestino())
             || !salidaIda.getMyRuta().getDestino().equals(salidaVuelta.getMyRuta().getOrigen())) return false;
         if (!Salida.PROGRAMADA.equals(salidaIda.getEstado()) || !Salida.PROGRAMADA.equals(salidaVuelta.getEstado())) return false;
 
-        // Verificar consecutividad y disponibilidad en ambas salidas
+        
         if (verificarPuestosConsecutivos(salidaIda, puestosIda.length) == null) return false;
         if (verificarPuestosConsecutivos(salidaVuelta, puestosVuelta.length) == null) return false;
 
-        // Generar tickets ida (sin tocar caja aún)
+        
         PasajeTicket[] ticketsIda = crearTicketsInterno(idSalidaIda, puestosIda, pasajerosIda, true);
         if (ticketsIda == null) return false;
 
-        // Generar tickets vuelta (sin tocar caja aún)
+        
         PasajeTicket[] ticketsVuelta = crearTicketsInterno(idSalidaVuelta, puestosVuelta, pasajerosVuelta, true);
         if (ticketsVuelta == null) {
-            // No hacer rollback: los tickets de ida quedan vigentes
-            // El usuario puede usarlos individualmente o cancelarlos
+            
+            
             return false;
         }
 
-        // Calcular total con descuento del 10% sobre el valor total (ida + vuelta)
+        
         float totalIda = 0f;
         for (PasajeTicket t : ticketsIda) totalIda += t.getValorPagar();
         float totalVuelta = 0f;
@@ -328,9 +328,9 @@ public class EmpresaTransporte {
         return true;
     }
 
-    // ============================================================
-    // RF4 — Cancelación de salida
-    // ============================================================
+    
+    
+    
 
     public java.util.List<String> cancelarSalida(String idSalida, boolean reembolsar) {
         Salida salida = getSalidaPorId(idSalida);
@@ -399,10 +399,10 @@ public class EmpresaTransporte {
             }
         }
 
-        // Si no se encontró salida válida o no hay cupo: reembolso automático
+        
         ticket.setEstado(PasajeTicket.REEMBOLSADO);
         myCaja.registrarReembolso(ticket.getValorPagar());
-        return null; // señal de reembolso
+        return null; 
     }
 
     public Salida buscarSalidaProxima(Salida salidaCancelada) {
@@ -428,9 +428,9 @@ public class EmpresaTransporte {
         return candidata;
     }
 
-    // ============================================================
-    // RF5 — Finalización de salida
-    // ============================================================
+    
+    
+    
 
     public boolean finalizarSalida(String idSalida) {
         Salida salida = getSalidaPorId(idSalida);
@@ -445,9 +445,9 @@ public class EmpresaTransporte {
         return true;
     }
 
-    // ============================================================
-    // RF6 — Validación de salida efectiva
-    // ============================================================
+    
+    
+    
 
     public boolean esSalidaEfectiva(String idSalida) {
         Salida salida = getSalidaPorId(idSalida);
@@ -455,9 +455,9 @@ public class EmpresaTransporte {
         return salida.esSalidaEfectiva(myTickets);
     }
 
-    // ============================================================
-    // RF7 — Reportes (delegados a CajaVenta)
-    // ============================================================
+    
+    
+    
 
     public CajaVenta getCajaVenta() {
         return myCaja;
@@ -471,9 +471,9 @@ public class EmpresaTransporte {
         return myCaja.getVentasEnRango(myTickets, desde, hasta);
     }
 
-    // ============================================================
-    // Helpers
-    // ============================================================
+    
+    
+    
 
     private String generarIdSalida() {
         int anio = LocalDateTime.now().getYear();
@@ -542,16 +542,16 @@ public class EmpresaTransporte {
         return LocalDateTime.parse(fechaHora, DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
     }
 
-    // ============================================================
-    // Datos base
-    // ============================================================
+    
+    
+    
 
     private void cargarDatosBase() {
         myRutas.add(new Ruta("R01", "Cúcuta", "Bucaramanga", 80000f));
         myRutas.add(new Ruta("R02", "Cúcuta", "Bogotá", 160000f));
         myRutas.add(new Ruta("R03", "Cúcuta", "Medellín", 180000f));
         myRutas.add(new Ruta("R04", "Cúcuta", "Cartagena", 220000f));
-        // Rutas de retorno (inversas)
+        
         myRutas.add(new Ruta("R05", "Bucaramanga", "Cúcuta", 80000f));
         myRutas.add(new Ruta("R06", "Bogotá", "Cúcuta", 160000f));
         myRutas.add(new Ruta("R07", "Medellín", "Cúcuta", 180000f));
@@ -572,7 +572,7 @@ public class EmpresaTransporte {
         mySalidas.add(new Salida("S006", getRutaPorCodigo("R03"), parseFecha("17/03/2026 18:00"), getBusPorPlaca("KAA-101"), "PROGRAMADA"));
         mySalidas.add(new Salida("S007", getRutaPorCodigo("R04"), parseFecha("18/03/2026 06:30"), getBusPorPlaca("KCC-303"), "PROGRAMADA"));
         mySalidas.add(new Salida("S008", getRutaPorCodigo("R04"), parseFecha("18/03/2026 19:30"), getBusPorPlaca("KBB-202"), "PROGRAMADA"));
-        // Salidas de retorno
+        
         mySalidas.add(new Salida("S009", getRutaPorCodigo("R05"), parseFecha("16/03/2026 08:00"), getBusPorPlaca("KCC-303"), "PROGRAMADA"));
         mySalidas.add(new Salida("S010", getRutaPorCodigo("R05"), parseFecha("16/03/2026 16:00"), getBusPorPlaca("KBB-202"), "PROGRAMADA"));
         mySalidas.add(new Salida("S011", getRutaPorCodigo("R06"), parseFecha("17/03/2026 09:00"), getBusPorPlaca("KDD-404"), "PROGRAMADA"));
@@ -580,7 +580,7 @@ public class EmpresaTransporte {
         mySalidas.add(new Salida("S013", getRutaPorCodigo("R07"), parseFecha("18/03/2026 07:30"), getBusPorPlaca("KFF-606"), "PROGRAMADA"));
         mySalidas.add(new Salida("S014", getRutaPorCodigo("R08"), parseFecha("19/03/2026 08:00"), getBusPorPlaca("KDD-404"), "PROGRAMADA"));
 
-        // Conductores base
+        
         myConductores.add(new Conductor("1001", "Juan P\u00e9rez", "Calle 10 #5-20", "juan@copetran.com", "3001112233", 2500000f));
         myConductores.add(new Conductor("1002", "Carlos G\u00f3mez", "Av. 3 #12-45", "carlos@copetran.com", "3102223344", 2300000f));
         myConductores.add(new Conductor("1003", "Andr\u00e9s L\u00f3pez", "Cra. 7 #8-15", "andres@copetran.com", "3203334455", 2400000f));
